@@ -24,7 +24,7 @@ pydantic==2.14.4
 pyte>=0.8.2
 
 # Encryption for secure settings storage
-cryptography==50.0.2
+cryptography==51.0.0
 
 # Async support
 anyio==4.16.0
