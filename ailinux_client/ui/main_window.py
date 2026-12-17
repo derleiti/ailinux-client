@@ -243,7 +243,9 @@ class MainWindow(QMainWindow):
         # Connect MCP Node if authenticated (registered users get limited MCP)
         # Use a timer to allow async operations to complete and retry if needed
         if HAS_MCP_NODE and self.enable_mcp_node:
-            if self.api_client.user_id or self.api_client.token:
+            if not self.settings.value("auto_connect", True, type=bool):
+                logger.info("Remote MCP node auto-connect disabled by user setting")
+            elif self.api_client.user_id or self.api_client.token:
                 self._connect_mcp_node()
             else:
                 # Retry connection after a delay (user might be authenticating)
