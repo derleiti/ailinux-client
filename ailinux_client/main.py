@@ -19,10 +19,11 @@ import os
 os.environ['QSG_INFO'] = '0'
 os.environ['QT_LOGGING_RULES'] = 'qt.scenegraph.time.*=false;qt.scenegraph.general=false;qt.qpa.*=false'
 
-# Force XCB platform with native OpenGL (not EGL which can cause issues)
-os.environ.setdefault('QT_QPA_PLATFORM', 'xcb')
-# Use native OpenGL, not ANGLE
-os.environ.setdefault('QT_XCB_GL_INTEGRATION', 'xcb_glx')
+# Keep the existing Linux X11/XWayland defaults; elsewhere let Qt select
+# its native platform plugin. setdefault preserves caller-provided overrides.
+if sys.platform.startswith("linux"):
+    os.environ.setdefault('QT_QPA_PLATFORM', 'xcb')
+    os.environ.setdefault('QT_XCB_GL_INTEGRATION', 'xcb_glx')
 # Faster update cycle for high-refresh displays
 os.environ.setdefault('QT_QPA_UPDATE_IDLE_TIME', '5')
 
